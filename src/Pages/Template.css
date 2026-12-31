@@ -1333,3 +1333,25 @@ body.dark .select-frame-btn,
   }
 
 }
+
+/* FIX: UPLOAD QR BUTTON LIGHT MODE */
+
+body.light .template-page .template-upload .upload-btn,
+.app-container.light .template-page .template-upload .upload-btn {
+  background: #4f46e5;
+  color: #ffffff;
+  border: none;
+}
+
+body.light .template-page .template-upload .upload-btn svg,
+.app-container.light .template-page .template-upload .upload-btn svg {
+  color: #ffffff;
+  stroke: #ffffff;
+}
+
+body.light .template-page .template-upload .upload-btn,
+body.light .template-page .template-upload .upload-btn *,
+.app-container.light .template-page .template-upload .upload-btn,
+.app-container.light .template-page .template-upload .upload-btn * {
+  color: #ffffff;
+}
