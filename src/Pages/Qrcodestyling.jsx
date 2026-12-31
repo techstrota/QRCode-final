@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import "./Qrcodestyling.css";
 
@@ -11,6 +12,31 @@ function Qrcodestyling({
   isVisible
 }) {
 
+  // BRAND LOGOS
+// BRAND LOGOS
+const presetLogos = [
+  {
+    name: "WhatsApp",
+    image: "/whatsapp.jpeg"
+  },
+  {
+    name: "YouTube",
+    image: "/youtube.png"
+  },
+  {
+    name: "Instagram",
+    image: "/instagram.jpeg"
+  },
+  {
+    name: "Google Pay",
+    image: "/googlepay.jpeg"
+  },
+  {
+    name: "Paytm",
+    image: "/paytm.png"
+  }
+];
+
   const [activeTab, setActiveTab] = useState("design");
 
   function updateSetting(name, value) {
@@ -21,7 +47,6 @@ function Qrcodestyling({
   }
 
   // THEME PRESETS
-
   function applyTheme(theme) {
 
     const themes = {
@@ -58,8 +83,7 @@ function Qrcodestyling({
 
   }
 
-  // UPLOAD LOGO
-
+  // UPLOAD CUSTOM LOGO
   function uploadLogo(e) {
 
     const file = e.target.files[0];
@@ -89,7 +113,6 @@ function Qrcodestyling({
   }
 
   // DOWNLOAD QR
-
   async function downloadQR(format) {
 
     if (!qrCode.current || !generatedLink) {
@@ -434,9 +457,50 @@ function Qrcodestyling({
 
           </div>
 
+          {/* BRAND LOGO SELECTION */}
+
           <div className="setting-group">
 
-            <label>10. Upload Custom Logo</label>
+            <label>10. Choose Brand Logo</label>
+
+            <div className="brand-logo-grid">
+
+              {presetLogos.map((logo) => (
+
+                <button
+                  key={logo.name}
+                  type="button"
+                  className={`brand-logo-option ${
+                    settings.logo === logo.image ? "selected" : ""
+                  }`}
+                  onClick={() =>
+                    updateSetting(
+                      "logo",
+                      settings.logo === logo.image ? "" : logo.image
+                    )
+                  }
+                >
+
+                  <img
+                    src={logo.image}
+                    alt={logo.name}
+                  />
+
+                  <span>{logo.name}</span>
+
+                </button>
+
+              ))}
+
+            </div>
+
+          </div>
+
+          {/* UPLOAD CUSTOM LOGO */}
+
+          <div className="setting-group">
+
+            <label>11. Upload Custom Logo</label>
 
             <input
               type="file"
@@ -448,7 +512,10 @@ function Qrcodestyling({
 
               <div className="logo-preview">
 
-                <img src={settings.logo} alt="Uploaded Logo" />
+                <img
+                  src={settings.logo}
+                  alt="Selected Logo"
+                />
 
                 <button
                   type="button"
@@ -464,10 +531,12 @@ function Qrcodestyling({
 
           </div>
 
+          {/* LOGO SIZE */}
+
           <div className="setting-group">
 
             <label>
-              11. Logo Size: {Math.round(settings.logoSize * 100)}%
+              12. Logo Size: {Math.round(settings.logoSize * 100)}%
             </label>
 
             <input

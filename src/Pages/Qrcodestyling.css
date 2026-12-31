@@ -12,6 +12,7 @@
   background: var(--card-bg, #1c1c2b);
   color: var(--text-color, #ffffff);
   border: 1px solid rgba(139, 92, 246, 0.15);
+  transition: 0.3s ease;
 }
 
 /* =================================
@@ -53,7 +54,7 @@
 }
 
 /* =================================
-   QR PREVIEW SECTION
+   QR PREVIEW
 ================================= */
 
 .custom-preview-section {
@@ -64,8 +65,6 @@
   border: 1px solid rgba(139, 92, 246, 0.18);
   margin-bottom: 28px;
 }
-
-/* PREVIEW TABS */
 
 .custom-preview-tabs {
   display: flex;
@@ -91,8 +90,6 @@
   background: rgba(139, 92, 246, 0.08);
 }
 
-/* QR BACKGROUND */
-
 .custom-qr-preview {
   min-height: 300px;
   padding: 30px 15px;
@@ -103,8 +100,6 @@
   transition: background 0.3s;
 }
 
-/* QR WHITE CARD */
-
 .custom-qr-white-card {
   padding: 12px;
   border-radius: 16px;
@@ -114,8 +109,6 @@
   justify-content: center;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
 }
-
-/* QR RENDER */
 
 .qr-render-target {
   width: 300px;
@@ -133,8 +126,6 @@
   max-width: 300px;
 }
 
-/* READY INDICATOR */
-
 .qr-ready-indicator {
   position: absolute;
   top: 18px;
@@ -150,8 +141,6 @@
   font-size: 17px;
   font-weight: 800;
 }
-
-/* STATUS */
 
 .custom-preview-status {
   text-align: center;
@@ -254,7 +243,7 @@
 .setting-group {
   padding: 18px;
   border-radius: 12px;
-  background: rgba(128, 128, 128, 0.06);
+  background: var(--setting-bg, rgba(128, 128, 128, 0.06));
   border: 1px solid rgba(139, 92, 246, 0.12);
   display: flex;
   flex-direction: column;
@@ -406,6 +395,54 @@
 }
 
 /* =================================
+   BRAND LOGO GRID
+================================= */
+
+.brand-logo-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.brand-logo-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 14px 7px;
+  background: var(--logo-card-bg, #ffffff);
+  border: 1px solid var(--logo-border, #dbe2ed);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.brand-logo-option img {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+}
+
+.brand-logo-option span {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--logo-text, #334155);
+  text-align: center;
+}
+
+.brand-logo-option:hover {
+  border-color: #6366f1;
+  transform: translateY(-2px);
+}
+
+.brand-logo-option.selected {
+  border: 2px solid #4f46e5;
+  background: var(--logo-selected-bg, #eef2ff);
+}
+
+/* =================================
    DOWNLOAD SECTION
 ================================= */
 
@@ -425,7 +462,7 @@
 
 .custom-download-section p {
   margin-bottom: 20px;
-  color: #9999aa;
+  color: var(--muted-text, #9999aa);
   font-size: 13px;
 }
 
@@ -451,6 +488,77 @@
 .custom-download-buttons button:hover {
   transform: translateY(-2px);
   box-shadow: 0 7px 18px rgba(139, 92, 246, 0.25);
+}
+
+/* =================================
+   LIGHT MODE
+================================= */
+
+[data-theme="light"] .qr-customization {
+  --card-bg: #ffffff;
+  --text-color: #1e293b;
+  --input-bg: #f8fafc;
+  --setting-bg: #f8fafc;
+  --muted-text: #64748b;
+  --logo-card-bg: #ffffff;
+  --logo-border: #dbe2ed;
+  --logo-text: #334155;
+  --logo-selected-bg: #eef2ff;
+
+  background: #ffffff;
+  color: #1e293b;
+  border-color: #e2e8f0;
+}
+
+[data-theme="light"] .custom-preview-section,
+[data-theme="light"] .custom-download-section {
+  background: #ffffff;
+  border-color: #e2e8f0;
+}
+
+[data-theme="light"] .custom-tabs {
+  background: #f1f5f9;
+}
+
+[data-theme="light"] .setting-group {
+  background: #f8fafc;
+  border-color: #e2e8f0;
+}
+
+[data-theme="light"] .setting-group select {
+  background: #ffffff;
+  color: #1e293b;
+  border-color: #cbd5e1;
+}
+
+[data-theme="light"] .custom-preview-tabs {
+  border-color: #e2e8f0;
+}
+
+[data-theme="light"] .custom-preview-tabs button.active {
+  background: #f5f3ff;
+  color: #7048e8;
+}
+
+[data-theme="light"] .tab-btn {
+  color: #475569;
+}
+
+[data-theme="light"] .tab-btn.active {
+  color: #ffffff;
+}
+
+[data-theme="light"] .theme-btn {
+  border-color: #cbd5e1;
+  color: #334155;
+}
+
+[data-theme="light"] .theme-btn.active {
+  color: #ffffff;
+}
+
+[data-theme="light"] .brand-logo-option {
+  background: #ffffff;
 }
 
 /* =================================
@@ -516,4 +624,10 @@
     width: 100%;
   }
 
+}
+
+@media (max-width: 550px) {
+  .brand-logo-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
