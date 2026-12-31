@@ -13,7 +13,7 @@ import "./CreateQR.css";
 function CreateQR() {
 
   usePageSEO({
-    title: "Free Link to QR Code Generator & Download (PNG, SVG) | QR Studio Pro",
+    title: "Free Link to QR Code Generator & Download (PNG, SVG) | Link2QR",
     description:
       "Convert any link to QR for free. Customize colors, gradients, patterns, and logos, then download instant high-resolution PNG or SVG.",
     keywords:

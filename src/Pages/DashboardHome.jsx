@@ -21,7 +21,7 @@ import "./DashboardHome.css";
 function DashboardHome() {
 
   usePageSEO({
-    title: "Free Link to QR Code Generator & Download (PNG, SVG) | QR Studio Pro",
+    title: "Free Link to QR Code Generator & Download (PNG, SVG) | Link2QR",
     description:
       "Free link to QR code generator. Convert any URL or website link to QR for free, customize with logos, colors, and frames, and download PNG or SVG with no sign-up.",
     keywords:
@@ -87,7 +87,7 @@ function DashboardHome() {
 
   const faqs = [
     {
-      question: "Is QR Studio Pro free to generate and download QR codes?",
+      question: "Is Link2QR free to generate and download QR codes?",
       answer:
         "Yes. You can generate unlimited QR codes and download them for free in PNG or SVG without creating an account."
     },
@@ -140,7 +140,11 @@ function DashboardHome() {
         <div className="welcome-visual">
 
           <div className="welcome-qr">
-            <QrCode size={115} strokeWidth={1.5} />
+            <img
+              src="/logo.png"
+              alt="Link2QR logo"
+              className="welcome-logo-img"
+            />
           </div>
 
           <div className="floating-icon">
@@ -238,7 +242,7 @@ function DashboardHome() {
                   </div>
 
                   <span className="template-label">
-                    QR STUDIO
+                    LINK2QR
                   </span>
 
                 </div>
@@ -317,7 +321,7 @@ function DashboardHome() {
                 GETTING STARTED
               </span>
 
-              <h2>How QR Studio Works</h2>
+              <h2>How Link2QR Works</h2>
 
               <p>
                 Create your customized QR code in four simple steps.

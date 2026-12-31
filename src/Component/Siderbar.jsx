@@ -23,9 +23,13 @@ function Siderbar({ theme, sidebarOpen, setSidebarOpen }) {
 
       <div className="sidebar-logo">
 
-        <QrCode size={30} />
+        <img
+          src="/logo.png"
+          alt="Link2QR logo"
+          className="sidebar-brand-logo"
+        />
 
-        <h2>QR Studio Pro</h2>
+        <h2>Link2QR</h2>
 
         <button
           className="close-sidebar"

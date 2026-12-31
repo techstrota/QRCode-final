@@ -30,7 +30,7 @@ const labelPresets = ["SCAN ME", "SCAN FOR MENU", "CONNECT WI-FI", "PAY HERE", "
 
 function Template() {
   usePageSEO({
-    title: "Free QR Code Frames & Templates | Download PNG | QR Studio Pro",
+    title: "Free QR Code Frames & Templates | Download PNG | Link2QR",
     description:
       "Add stylish frames to your QR code for free. Upload your QR image, choose from 16 modern, business, and creative templates, customize text, and download PNG.",
     keywords:

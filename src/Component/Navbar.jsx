@@ -1,6 +1,5 @@
 
 import {
-  QrCode,
   Sun,
   Moon,
   Menu
@@ -30,12 +29,16 @@ function Navbar({ theme, setTheme, setSidebarOpen }) {
       <div className="navbar-brand">
 
         <div className="navbar-logo">
-          <QrCode size={27} />
+          <img
+            src="/logo.png"
+            alt="Link2QR logo"
+            className="navbar-brand-img"
+          />
         </div>
 
         <div className="brand-info">
-          <h2>QR Studio Pro</h2>
-          <span>Your QR Design Studio</span>
+          <h2>Link2QR</h2>
+          <span>Free Link to QR Generator</span>
         </div>
 
       </div>

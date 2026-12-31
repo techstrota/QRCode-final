@@ -115,7 +115,7 @@
   .app-container .navbar {
     background: var(--navbar-bg);
     color: var(--text-color);
-    border-color: var(--border-color);
+    border-bottom: 1px solid var(--border-color);
   }
 
   /* PAGE CONTENT */
@@ -236,7 +236,7 @@
   .page-content {
     width: 100%;
     min-width: 0;
-    padding: 20px 30px;
+    padding: 95px 30px 80px;
     box-sizing: border-box;
   }
 
@@ -262,7 +262,7 @@
       width: 100%;
       max-width: 100%;
       min-width: 0;
-      padding: 15px;
+      padding: 80px 15px 96px;
       box-sizing: border-box;
     }
 
@@ -326,7 +326,7 @@
       width: 100%;
       min-height: auto;
       height: auto;
-      padding: 15px;
+      padding: 80px 15px 96px;
       overflow: visible;
     }
 

@@ -5,6 +5,7 @@ import { Routes, Route } from "react-router-dom";
 import Siderbar from "./Component/Siderbar";
 import Navbar from "./Component/Navbar";
 import ScrollToTop from "./Component/ScrollToTop";
+import Footer from "./Component/Footer";
 
 import DashboardHome from "./Pages/DashboardHome";
 import CreateQR from "./Pages/CreateQR";
@@ -40,6 +41,8 @@ function App() {
             <Route path="/templates" element={<Template />} />
           </Routes>
         </main>
+
+        <Footer />
 
       </div>
 

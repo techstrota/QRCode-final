@@ -41,6 +41,17 @@
   flex-shrink: 0;
 }
 
+.sidebar-brand-logo {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  border-radius: 8px;
+  background: #ffffff;
+  padding: 3px;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
 .sidebar-logo svg {
   color: #6366f1;
 }

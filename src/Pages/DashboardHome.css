@@ -152,6 +152,13 @@
   border-radius: 15px;
 }
 
+.welcome-logo-img {
+  width: 115px;
+  height: 115px;
+  object-fit: contain;
+  display: block;
+}
+
 .floating-icon,
 .floating-sparkle {
   position: absolute;
