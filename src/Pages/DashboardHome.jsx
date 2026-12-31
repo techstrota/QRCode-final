@@ -1,4 +1,3 @@
-
 import {
   QrCode,
   Plus,
@@ -267,42 +266,78 @@ function DashboardHome() {
 
       </section>
 
-      {/* DESIGN SHOWCASE */}
+      
+{/* FEATURED TEMPLATES */}
 
-      <section className="dashboard-section">
+<section className="dashboard-section">
 
-        <div className="section-heading">
-          <div>
-            <h2>Design Showcase</h2>
-            <p>Get inspiration from different QR styles.</p>
-          </div>
-        </div>
+  <div className="section-heading">
 
-        <div className="showcase-grid">
+    <div>
+      <h2>Featured Templates</h2>
+      <p>Explore beautiful QR frame designs.</p>
+    </div>
 
-          {designs.map((item) => (
+    <Link to="/templates" className="view-all-link">
+      Explore More
+      <ArrowRight size={16} />
+    </Link>
 
-            <div
-              className="showcase-card"
-              key={item.title}
-            >
+  </div>
 
-              <div className={`showcase-qr ${item.style}`}>
-                <QrCode size={95} strokeWidth={1.7} />
-              </div>
+  <div className="templates-grid">
 
-              <div className="showcase-info">
-                <h3>{item.title}</h3>
-                <span>Design Inspiration</span>
-              </div>
+    {[
+      { title: "Business Frame", style: "business", label: "SCAN ME" },
+      { title: "Modern Frame", style: "modern", label: "SCAN HERE" },
+      { title: "Creative Frame", style: "creative", label: "SCAN & CONNECT" },
+      { title: "Classic Frame", style: "classic", label: "SCAN ME" }
+    ].map((item) => (
 
+      <Link
+        to="/templates"
+        className="template-card"
+        key={item.title}
+      >
+
+        <div className={`template-preview frame-${item.style}`}>
+
+          <div className="frame-design">
+
+            <span className="frame-top-label">
+              {item.label}
+            </span>
+
+            <div className="frame-qr">
+              <QrCode size={85} strokeWidth={1.7} />
             </div>
 
-          ))}
+            <span className="frame-bottom-label">
+              LINK2QR
+            </span>
+
+          </div>
 
         </div>
 
-      </section>
+        <div className="template-info">
+
+          <div>
+            <h3>{item.title}</h3>
+            <p>Custom QR frame design</p>
+          </div>
+
+          <ArrowUpRight size={21} />
+
+        </div>
+
+      </Link>
+
+    ))}
+
+  </div>
+
+</section>
 
       {/* QR GUIDE */}
 
