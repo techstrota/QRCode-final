@@ -1,61 +1,78 @@
 import { useState } from "react";
 import "./Qrcodestyling.css";
 
-function Qrcodestyling({ settings, setSettings }) {
+function Qrcodestyling({
+  settings,
+  setSettings,
+  qrCode,
+  qrRef,
+  generatedLink,
+  onBack,
+  isVisible
+}) {
+
   const [activeTab, setActiveTab] = useState("design");
 
   function updateSetting(name, value) {
     setSettings((prev) => ({
       ...prev,
-      [name]: value,
+      [name]: value
     }));
   }
 
-  // Theme Presets
+  // THEME PRESETS
+
   function applyTheme(theme) {
+
     const themes = {
       default: {
         qrColor: "#000000",
         bgColor: "#ffffff",
-        cornerColor: "#000000",
+        cornerColor: "#000000"
       },
 
       midnight: {
         qrColor: "#ffffff",
         bgColor: "#172033",
-        cornerColor: "#8b5cf6",
+        cornerColor: "#8b5cf6"
       },
 
       sunset: {
         qrColor: "#ea580c",
         bgColor: "#fff7ed",
-        cornerColor: "#c2410c",
+        cornerColor: "#c2410c"
       },
 
       ocean: {
         qrColor: "#0369a1",
         bgColor: "#ecfeff",
-        cornerColor: "#0891b2",
-      },
+        cornerColor: "#0891b2"
+      }
     };
 
     setSettings((prev) => ({
       ...prev,
       theme,
-      ...themes[theme],
+      ...themes[theme]
     }));
+
   }
 
-  // Upload Logo
+  // UPLOAD LOGO
+
   function uploadLogo(e) {
+
     const file = e.target.files[0];
 
     if (!file) return;
 
     if (
-      !["image/png", "image/jpeg", "image/svg+xml", "image/webp"].includes(
-        file.type,
-      )
+      ![
+        "image/png",
+        "image/jpeg",
+        "image/svg+xml",
+        "image/webp"
+      ].includes(file.type)
     ) {
       alert("Please upload PNG, JPG, SVG or WebP image.");
       return;
@@ -68,25 +85,142 @@ function Qrcodestyling({ settings, setSettings }) {
     };
 
     reader.readAsDataURL(file);
+
   }
 
-  // Download QR
+  // DOWNLOAD QR
+
+  async function downloadQR(format) {
+
+    if (!qrCode.current || !generatedLink) {
+      alert("Please generate QR Code first.");
+      return;
+    }
+
+    try {
+
+      qrCode.current.update({
+        width: Number(settings.exportSize),
+        height: Number(settings.exportSize)
+      });
+
+      await qrCode.current.download({
+        name: "my-qr-code",
+        extension: format
+      });
+
+    } catch (error) {
+
+      console.log("Download Error:", error);
+      alert("QR download failed.");
+
+    } finally {
+
+      qrCode.current.update({
+        width: 300,
+        height: 300
+      });
+
+    }
+
+  }
 
   return (
-    <div className="qr-customization">
-      {/* Header */}
 
-      <div className="custom-header">
-        <h2>Customize QR Code</h2>
-        <span>13 Features</span>
-      </div>
+    <div
+      className={`qr-customization ${
+        isVisible ? "customization-visible" : "customization-hidden"
+      }`}
+    >
 
-      {/* Horizontal Tabs */}
+      {/* TOP HEADER */}
 
-      <div className="custom-tabs">
+      <div className="custom-top-header">
+
         <button
           type="button"
-          className={activeTab === "design" ? "tab-btn active" : "tab-btn"}
+          className="back-custom-btn"
+          onClick={onBack}
+          aria-label="Go back"
+        >
+          ←
+        </button>
+
+        <h2>Customize QR</h2>
+
+        <span className="header-space"></span>
+
+      </div>
+
+      {/* QR PREVIEW */}
+
+      <div className="custom-preview-section">
+
+        <div className="custom-preview-tabs">
+
+          <button
+            type="button"
+            className={activeTab !== "logo" ? "active" : ""}
+            onClick={() => setActiveTab("design")}
+          >
+            Classic QR
+          </button>
+
+          <button
+            type="button"
+            className={activeTab === "logo" ? "active" : ""}
+            onClick={() => setActiveTab("logo")}
+          >
+            Logo QR ✨
+          </button>
+
+        </div>
+
+        <div
+          className="custom-qr-preview"
+          style={{
+            backgroundColor: settings.bgColor
+          }}
+        >
+
+          <div className="custom-qr-white-card">
+
+            <div
+              ref={qrRef}
+              className="qr-render-target"
+            ></div>
+
+          </div>
+
+          <div className="qr-ready-indicator">
+            ✓
+          </div>
+
+        </div>
+
+        <p className="custom-preview-status">
+          Your QR Code is ready!
+        </p>
+
+      </div>
+
+      {/* CUSTOMIZATION TABS */}
+
+      <div className="custom-header">
+
+        <h2>QR Customization</h2>
+
+        <span>13 Features</span>
+
+      </div>
+
+      <div className="custom-tabs">
+
+        <button
+          type="button"
+          className={
+            activeTab === "design" ? "tab-btn active" : "tab-btn"
+          }
           onClick={() => setActiveTab("design")}
         >
           Design
@@ -94,7 +228,9 @@ function Qrcodestyling({ settings, setSettings }) {
 
         <button
           type="button"
-          className={activeTab === "logo" ? "tab-btn active" : "tab-btn"}
+          className={
+            activeTab === "logo" ? "tab-btn active" : "tab-btn"
+          }
           onClick={() => setActiveTab("logo")}
         >
           Logo & Style
@@ -102,40 +238,56 @@ function Qrcodestyling({ settings, setSettings }) {
 
         <button
           type="button"
-          className={activeTab === "export" ? "tab-btn active" : "tab-btn"}
+          className={
+            activeTab === "export" ? "tab-btn active" : "tab-btn"
+          }
           onClick={() => setActiveTab("export")}
         >
           Export
         </button>
+
       </div>
 
-      {/* PART 1 - DESIGN */}
+      {/* DESIGN TAB */}
 
       {activeTab === "design" && (
+
         <div className="tab-content">
+
           <div className="setting-group">
+
             <label>1. Theme Presets</label>
 
             <div className="theme-options">
+
               {["default", "midnight", "sunset", "ocean"].map((theme) => (
+
                 <button
                   type="button"
                   key={theme}
-                  className={`theme-btn ${settings.theme === theme ? "active" : ""}`}
+                  className={`theme-btn ${
+                    settings.theme === theme ? "active" : ""
+                  }`}
                   onClick={() => applyTheme(theme)}
                 >
                   {theme}
                 </button>
+
               ))}
+
             </div>
+
           </div>
 
           <div className="setting-group">
+
             <label>2. QR Pattern</label>
 
             <select
               value={settings.pattern}
-              onChange={(e) => updateSetting("pattern", e.target.value)}
+              onChange={(e) =>
+                updateSetting("pattern", e.target.value)
+              }
             >
               <option value="square">Square</option>
               <option value="rounded">Rounded</option>
@@ -144,103 +296,146 @@ function Qrcodestyling({ settings, setSettings }) {
               <option value="classy">Classy</option>
               <option value="classy-rounded">Classy Rounded</option>
             </select>
+
           </div>
 
           <div className="setting-group">
+
             <label>3. QR Color</label>
 
             <div className="color-control">
+
               <input
                 type="color"
                 value={settings.qrColor}
-                onChange={(e) => updateSetting("qrColor", e.target.value)}
+                onChange={(e) =>
+                  updateSetting("qrColor", e.target.value)
+                }
               />
 
               <span>{settings.qrColor}</span>
+
             </div>
+
           </div>
 
           <div className="setting-group">
+
             <label>4. Background Color</label>
 
             <div className="color-control">
+
               <input
                 type="color"
                 value={settings.bgColor}
-                onChange={(e) => updateSetting("bgColor", e.target.value)}
+                onChange={(e) =>
+                  updateSetting("bgColor", e.target.value)
+                }
               />
 
               <span>{settings.bgColor}</span>
+
             </div>
+
           </div>
 
           <div className="setting-group">
+
             <label>5. QR Gradient</label>
 
             <label className="toggle-option">
+
               <input
                 type="checkbox"
                 checked={settings.gradient}
-                onChange={(e) => updateSetting("gradient", e.target.checked)}
+                onChange={(e) =>
+                  updateSetting("gradient", e.target.checked)
+                }
               />
+
               Enable Gradient
+
             </label>
+
           </div>
 
           {settings.gradient && (
+
             <div className="setting-group">
+
               <label>6. Gradient End Color</label>
 
               <input
                 type="color"
                 value={settings.gradientColor}
-                onChange={(e) => updateSetting("gradientColor", e.target.value)}
+                onChange={(e) =>
+                  updateSetting("gradientColor", e.target.value)
+                }
               />
+
             </div>
+
           )}
+
         </div>
+
       )}
 
-      {/* PART 2 - LOGO & STYLE */}
+      {/* LOGO & STYLE TAB */}
 
       {activeTab === "logo" && (
+
         <div className="tab-content">
+
           <div className="setting-group">
+
             <label>7. Corner Square Style</label>
 
             <select
               value={settings.cornerSquare}
-              onChange={(e) => updateSetting("cornerSquare", e.target.value)}
+              onChange={(e) =>
+                updateSetting("cornerSquare", e.target.value)
+              }
             >
               <option value="square">Square</option>
               <option value="dot">Dot</option>
               <option value="extra-rounded">Rounded</option>
             </select>
+
           </div>
 
           <div className="setting-group">
+
             <label>8. Corner Dot Style</label>
 
             <select
               value={settings.cornerDot}
-              onChange={(e) => updateSetting("cornerDot", e.target.value)}
+              onChange={(e) =>
+                updateSetting("cornerDot", e.target.value)
+              }
             >
               <option value="dot">Dot</option>
               <option value="square">Square</option>
             </select>
+
           </div>
 
           <div className="setting-group">
+
             <label>9. Corner Color</label>
 
             <input
               type="color"
               value={settings.cornerColor}
-              onChange={(e) => updateSetting("cornerColor", e.target.value)}
+              onChange={(e) =>
+                updateSetting("cornerColor", e.target.value)
+              }
             />
+
           </div>
 
           <div className="setting-group">
+
             <label>10. Upload Custom Logo</label>
 
             <input
@@ -250,7 +445,9 @@ function Qrcodestyling({ settings, setSettings }) {
             />
 
             {settings.logo && (
+
               <div className="logo-preview">
+
                 <img src={settings.logo} alt="Uploaded Logo" />
 
                 <button
@@ -260,12 +457,18 @@ function Qrcodestyling({ settings, setSettings }) {
                 >
                   Remove Logo
                 </button>
+
               </div>
+
             )}
+
           </div>
 
           <div className="setting-group">
-            <label>11. Logo Size: {Math.round(settings.logoSize * 100)}%</label>
+
+            <label>
+              11. Logo Size: {Math.round(settings.logoSize * 100)}%
+            </label>
 
             <input
               type="range"
@@ -277,15 +480,21 @@ function Qrcodestyling({ settings, setSettings }) {
                 updateSetting("logoSize", Number(e.target.value))
               }
             />
+
           </div>
+
         </div>
+
       )}
 
-      {/* PART 3 - EXPORT */}
+      {/* EXPORT TAB */}
 
       {activeTab === "export" && (
+
         <div className="tab-content">
+
           <div className="setting-group">
+
             <label>12. QR Margin: {settings.margin}</label>
 
             <input
@@ -293,11 +502,15 @@ function Qrcodestyling({ settings, setSettings }) {
               min="0"
               max="30"
               value={settings.margin}
-              onChange={(e) => updateSetting("margin", Number(e.target.value))}
+              onChange={(e) =>
+                updateSetting("margin", Number(e.target.value))
+              }
             />
+
           </div>
 
           <div className="setting-group">
+
             <label>13. Export Size</label>
 
             <select
@@ -310,11 +523,45 @@ function Qrcodestyling({ settings, setSettings }) {
               <option value="1024">1024 × 1024</option>
               <option value="2048">2048 × 2048</option>
             </select>
+
           </div>
+
         </div>
+
       )}
+
+      {/* BOTTOM DOWNLOAD */}
+
+      <div className="custom-download-section">
+
+        <h3>Download Your QR Code</h3>
+
+        <p>Choose your preferred format</p>
+
+        <div className="custom-download-buttons">
+
+          <button
+            type="button"
+            onClick={() => downloadQR("png")}
+          >
+            Download PNG
+          </button>
+
+          <button
+            type="button"
+            onClick={() => downloadQR("svg")}
+          >
+            Download SVG
+          </button>
+
+        </div>
+
+      </div>
+
     </div>
+
   );
+
 }
 
 export default Qrcodestyling;
