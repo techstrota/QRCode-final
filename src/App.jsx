@@ -22,6 +22,7 @@ function App() {
       <ScrollToTop />
 
       <Siderbar
+        theme={theme}
         sidebarOpen={sidebarOpen}
         setSidebarOpen={setSidebarOpen}
       />

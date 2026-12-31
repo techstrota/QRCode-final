@@ -19,55 +19,86 @@ function Siderbar({ theme, sidebarOpen, setSidebarOpen }) {
   ];
 
   return (
-    <aside className={`sidebar ${theme} ${sidebarOpen ? "show" : ""}`}>
-
-      <div className="sidebar-logo">
-
-        <img
-          src="/logo.png"
-          alt="Link2QR logo"
-          className="sidebar-brand-logo"
-        />
-
-        <h2>Link2QR</h2>
-
-        <button
-          className="close-sidebar"
+    <>
+      {sidebarOpen && (
+        <div
+          className="sidebar-overlay"
           onClick={() => setSidebarOpen(false)}
-        >
-          <X size={22} />
-        </button>
+          aria-hidden="true"
+        />
+      )}
 
-      </div>
+      <aside className={`sidebar ${theme} ${sidebarOpen ? "show" : ""}`}>
 
-      <p className="sidebar-heading">MENU</p>
+        <div className="sidebar-logo">
 
-      <nav className="sidebar-nav">
+          <img
+            src="/logo.png"
+            alt="Link2QR logo"
+            className="sidebar-brand-logo"
+          />
 
-        {menuItems.map((item) => {
+          <h2>Link2QR</h2>
 
-          const Icon = item.icon;
+          <button
+            type="button"
+            className="close-sidebar"
+            onClick={() => setSidebarOpen(false)}
+            aria-label="Close menu"
+          >
+            <X size={20} />
+          </button>
 
-          return (
-            <NavLink
-              to={item.path}
-              key={item.name}
-              end={item.path === "/"}
-              onClick={() => setSidebarOpen(false)}
-              className={({ isActive }) =>
-                isActive ? "sidebar-link active" : "sidebar-link"
-              }
+        </div>
+
+        <p className="sidebar-heading">MENU</p>
+
+        <nav className="sidebar-nav">
+
+          {menuItems.map((item) => {
+
+            const Icon = item.icon;
+
+            return (
+              <NavLink
+                to={item.path}
+                key={item.name}
+                end={item.path === "/"}
+                onClick={() => setSidebarOpen(false)}
+                className={({ isActive }) =>
+                  isActive ? "sidebar-link active" : "sidebar-link"
+                }
+              >
+                <Icon size={20} />
+                <span>{item.name}</span>
+              </NavLink>
+            );
+
+          })}
+
+        </nav>
+
+        <div className="sidebar-bottom">
+          <div className="sidebar-powered-box">
+            <span className="powered-by-label">Powered by</span>
+            <a
+              href="https://www.techstrota.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="powered-by-link"
+              aria-label="Visit Techstrota website"
             >
-              <Icon size={20} />
-              <span>{item.name}</span>
-            </NavLink>
-          );
+              <img
+                src="/techstrota-logo.png"
+                alt="Techstrota logo"
+                className="powered-by-logo"
+              />
+            </a>
+          </div>
+        </div>
 
-        })}
-
-      </nav>
-
-    </aside>
+      </aside>
+    </>
   );
 }
 
