@@ -1,33 +1,41 @@
 
-/* =================================
+* {
+  box-sizing: border-box;
+}
+
+/* =====================================
    MAIN CUSTOMIZATION
-================================= */
+===================================== */
 
 .qr-customization {
   width: 100%;
-  max-width: 900px;
-  margin: 20px auto;
-  padding: 20px;
-  border-radius: 18px;
-  background: var(--card-bg, #1c1c2b);
+  max-width: 1600px;
+  height: calc(100dvh - 150px);
+  min-height: 0;
+  margin: 0 auto;
+  padding: 24px;
   color: var(--text-color, #ffffff);
-  border: 1px solid rgba(139, 92, 246, 0.15);
-  transition: 0.3s ease;
+  font-family: inherit;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
 }
 
-/* =================================
+/* =====================================
    TOP HEADER
-================================= */
+===================================== */
 
 .custom-top-header {
+  width: 100%;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  margin-bottom: 22px;
+  gap: 15px;
+  margin-bottom: 20px;
+  flex-shrink: 0;
 }
 
 .custom-top-header h2 {
-  font-size: 22px;
+  font-size: 24px;
   font-weight: 700;
   margin: 0;
 }
@@ -35,599 +43,742 @@
 .back-custom-btn {
   width: 42px;
   height: 42px;
-  border: 1px solid rgba(139, 92, 246, 0.25);
-  border-radius: 10px;
-  background: transparent;
-  color: inherit;
-  font-size: 26px;
+  flex-shrink: 0;
+  border: 1px solid rgba(139, 92, 246, 0.3);
+  border-radius: 12px;
+  background: #29243b;
+  color: #ffffff;
+  font-size: 22px;
   cursor: pointer;
-  transition: 0.3s;
-}
-
-.back-custom-btn:hover {
-  background: #7048e8;
-  color: white;
 }
 
 .header-space {
-  width: 42px;
-}
-
-/* =================================
-   QR PREVIEW
-================================= */
-
-.custom-preview-section {
-  width: 100%;
-  overflow: hidden;
-  border-radius: 16px;
-  background: var(--card-bg, #222235);
-  border: 1px solid rgba(139, 92, 246, 0.18);
-  margin-bottom: 28px;
-}
-
-.custom-preview-tabs {
-  display: flex;
-  border-bottom: 1px solid rgba(139, 92, 246, 0.2);
-}
-
-.custom-preview-tabs button {
   flex: 1;
-  padding: 16px;
-  border: none;
-  border-bottom: 3px solid transparent;
-  background: transparent;
-  color: inherit;
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: 0.3s;
 }
 
-.custom-preview-tabs button.active {
-  color: #a78bfa;
-  border-bottom-color: #8b5cf6;
-  background: rgba(139, 92, 246, 0.08);
+/* =====================================
+   MAIN TWO COLUMN LAYOUT
+===================================== */
+
+.qr-editor-layout {
+  display: grid;
+  grid-template-columns: minmax(320px, 0.9fr) minmax(0, 1.1fr);
+  align-items: stretch;
+  gap: 24px;
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
 }
 
-.custom-qr-preview {
-  min-height: 300px;
-  padding: 30px 15px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+/* =====================================
+   LEFT QR PREVIEW
+===================================== */
+
+.qr-preview-section {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  min-height: 0;
+  padding: 24px;
+
+  background: var(--card-bg, #1c1c2b);
+  border: 1px solid rgba(139, 92, 246, 0.22);
+  border-radius: 20px;
+
   position: relative;
-  transition: background 0.3s;
+  align-self: stretch;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  scrollbar-width: none;
+  z-index: 2;
 }
 
-.custom-qr-white-card {
-  padding: 12px;
-  border-radius: 16px;
-  background: #ffffff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+.qr-preview-section::-webkit-scrollbar {
+  display: none;
 }
 
-.qr-render-target {
-  width: 300px;
-  max-width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
+/* =====================================
+   PREVIEW HEADING
+===================================== */
 
-.qr-render-target canvas,
-.qr-render-target svg {
-  display: block;
-  width: 100% !important;
-  height: auto !important;
-  max-width: 300px;
-}
-
-.qr-ready-indicator {
-  position: absolute;
-  top: 18px;
-  right: 18px;
-  width: 30px;
-  height: 30px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  background: #dcfce7;
-  color: #16a34a;
-  font-size: 17px;
-  font-weight: 800;
-}
-
-.custom-preview-status {
-  text-align: center;
-  padding: 0 10px 18px;
-  margin: 0;
-  color: #22c55e;
-  font-size: 13px;
-  font-weight: 600;
-}
-
-/* =================================
-   CUSTOMIZATION HEADER
-================================= */
-
-.custom-header {
+.preview-heading {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 10px;
-  margin: 25px 0 18px;
+  margin-bottom: 22px;
 }
 
-.custom-header h2 {
-  font-size: 20px;
+.preview-heading h2 {
+  font-size: 21px;
+  font-weight: 700;
+  margin: 0;
+  color: var(--text-color, #ffffff);
+}
+
+.live-preview-badge {
+  background: rgba(139, 92, 246, 0.15);
+  color: #a78bfa;
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* =====================================
+   PREVIEW TABS
+===================================== */
+
+.custom-preview-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  width: 100%;
+  padding: 5px;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+.custom-preview-tabs button {
+  width: 100%;
+  min-height: 43px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--text-color, #ffffff);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.custom-preview-tabs button.active {
+  background: #7044df;
+  color: #ffffff;
+}
+
+/* =====================================
+   QR PREVIEW BOX
+===================================== */
+
+.custom-qr-preview {
+  width: 100%;
+  min-height: 350px;
+  padding: 25px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.custom-qr-white-card {
+  width: 100%;
+  max-width: 320px;
+  aspect-ratio: 1 / 1;
+  padding: 15px;
+  background: #ffffff;
+  border-radius: 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.15);
+}
+
+.qr-render-target {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.qr-render-target canvas,
+.qr-render-target svg,
+.qr-render-target img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.qr-ready-indicator {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 32px;
+  height: 32px;
+  background: #d1fae5;
+  color: #059669;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.custom-preview-status {
+  text-align: center;
+  color: #10b981;
+  font-size: 14px;
+  font-weight: 600;
+  margin: 18px 0;
+}
+
+/* =====================================
+   DOWNLOAD SECTION
+===================================== */
+
+.custom-download-section {
+  width: 100%;
+  margin-top: 22px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(139, 92, 246, 0.2);
+}
+
+.custom-download-section h3 {
+  color: var(--text-color, #ffffff);
+  font-size: 18px;
+  margin: 0 0 8px;
+}
+
+.custom-download-section p {
+  color: #999999;
+  font-size: 13px;
+  margin: 0 0 18px;
+}
+
+.custom-download-buttons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  width: 100%;
+}
+
+.custom-download-buttons button {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px;
+  border: 1px solid #7044df;
+  border-radius: 11px;
+  background: #392080;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.custom-download-buttons button:hover {
+  background: #7044df;
+  transform: translateY(-2px);
+}
+
+/* =====================================
+   RIGHT CUSTOMIZATION SECTION
+===================================== */
+
+.qr-features-section {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  min-height: 0;
+  padding: 24px;
+
+  background: var(--card-bg, #1c1c2b);
+  border: 1px solid rgba(139, 92, 246, 0.22);
+  border-radius: 20px;
+
+  position: relative;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  scrollbar-width: thin;
+  scrollbar-color: #7044df transparent;
+}
+
+/* CUSTOM SCROLLBAR */
+
+.qr-features-section::-webkit-scrollbar {
+  width: 6px;
+}
+
+.qr-features-section::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.qr-features-section::-webkit-scrollbar-thumb {
+  background: #7044df;
+  border-radius: 10px;
+}
+
+/* =====================================
+   CUSTOM HEADER
+===================================== */
+
+.qr-features-section .custom-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.qr-features-section .custom-header h2 {
+  color: var(--text-color, #ffffff);
+  font-size: 21px;
   font-weight: 700;
   margin: 0;
 }
 
-.custom-header span {
-  padding: 6px 12px;
-  border-radius: 20px;
-  background: rgba(139, 92, 246, 0.12);
+.qr-features-section .custom-header span {
+  background: rgba(139, 92, 246, 0.15);
   color: #a78bfa;
-  font-size: 12px;
-  font-weight: 600;
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  white-space: nowrap;
 }
 
-/* =================================
-   HORIZONTAL TABS
-================================= */
+/* =====================================
+   CUSTOMIZATION TABS
+===================================== */
 
-.custom-tabs {
-  display: flex;
+.qr-features-section .custom-tabs {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 10px;
-  margin-bottom: 22px;
-  padding: 6px;
+  padding: 5px;
+  background: rgba(0, 0, 0, 0.2);
   border-radius: 12px;
-  background: rgba(128, 128, 128, 0.08);
+  margin-bottom: 25px;
 }
 
-.tab-btn {
-  flex: 1;
-  padding: 13px 10px;
+.qr-features-section .tab-btn {
+  width: 100%;
+  min-height: 45px;
+  padding: 8px 5px;
   border: none;
   border-radius: 9px;
   background: transparent;
-  color: inherit;
-  font-size: 14px;
+  color: var(--text-color, #ffffff);
+  font-size: 13px;
   font-weight: 600;
   cursor: pointer;
-  transition: 0.3s;
+  transition: 0.25s ease;
 }
 
-.tab-btn:hover {
-  background: rgba(139, 92, 246, 0.1);
-}
-
-.tab-btn.active {
-  background: #7048e8;
+.qr-features-section .tab-btn.active {
+  background: #7044df;
   color: #ffffff;
-  box-shadow: 0 4px 12px rgba(112, 72, 232, 0.25);
 }
 
-/* =================================
+/* =====================================
    TAB CONTENT
-================================= */
+===================================== */
 
-.tab-content {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-  animation: tabFade 0.25s ease;
-}
-
-@keyframes tabFade {
-  from {
-    opacity: 0;
-    transform: translateY(5px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* =================================
-   SETTING GROUP
-================================= */
-
-.setting-group {
-  padding: 18px;
-  border-radius: 12px;
-  background: var(--setting-bg, rgba(128, 128, 128, 0.06));
-  border: 1px solid rgba(139, 92, 246, 0.12);
-  display: flex;
-  flex-direction: column;
-  gap: 13px;
-}
-
-.setting-group > label {
-  font-size: 14px;
-  font-weight: 650;
-}
-
-/* =================================
-   SELECT INPUTS
-================================= */
-
-.setting-group select {
+.qr-features-section .tab-content {
   width: 100%;
-  height: 45px;
-  padding: 0 13px;
+}
+
+.qr-features-section .setting-group {
+  width: 100%;
+  margin-bottom: 22px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(139, 92, 246, 0.15);
+}
+
+.qr-features-section .setting-group:last-child {
+  border-bottom: none;
+}
+
+.qr-features-section .setting-group > label:first-child {
+  display: block;
+  color: var(--text-color, #ffffff);
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+/* =====================================
+   SELECT
+===================================== */
+
+.qr-features-section .setting-group select {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 14px;
+  background: var(--input-bg, #29243b);
+  color: var(--text-color, #ffffff);
   border: 1px solid rgba(139, 92, 246, 0.25);
-  border-radius: 9px;
+  border-radius: 10px;
   outline: none;
-  background: var(--input-bg, #171725);
-  color: inherit;
   font-size: 14px;
   cursor: pointer;
 }
 
-.setting-group select:focus {
-  border-color: #8b5cf6;
-}
-
-/* =================================
+/* =====================================
    THEME OPTIONS
-================================= */
+===================================== */
 
-.theme-options {
+.qr-features-section .theme-options {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 10px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
 }
 
-.theme-btn {
-  padding: 12px 8px;
-  border: 1px solid rgba(139, 92, 246, 0.25);
-  border-radius: 9px;
-  background: transparent;
-  color: inherit;
-  font-size: 12px;
-  font-weight: 600;
+.qr-features-section .theme-btn {
+  min-height: 46px;
+  padding: 10px;
+  border: 1px solid rgba(139, 92, 246, 0.3);
+  border-radius: 10px;
+  background: #29243b;
+  color: #ffffff;
+  font-size: 13px;
   text-transform: capitalize;
   cursor: pointer;
-  transition: 0.3s;
+  transition: 0.25s;
 }
 
-.theme-btn:hover {
+.qr-features-section .theme-btn:hover,
+.qr-features-section .theme-btn.active {
+  background: #7044df;
   border-color: #8b5cf6;
 }
 
-.theme-btn.active {
-  background: #7048e8;
-  color: #ffffff;
-  border-color: #7048e8;
-}
-
-/* =================================
+/* =====================================
    COLOR CONTROL
-================================= */
+===================================== */
 
-.color-control {
+.qr-features-section .color-control {
   display: flex;
   align-items: center;
-  gap: 13px;
+  gap: 15px;
+  width: 100%;
+  padding: 10px 14px;
+  background: #29243b;
+  border: 1px solid rgba(139, 92, 246, 0.2);
+  border-radius: 10px;
 }
 
-.color-control input[type="color"],
-.setting-group input[type="color"] {
-  width: 55px;
-  height: 42px;
+.qr-features-section .color-control input[type="color"] {
+  width: 45px;
+  height: 40px;
   padding: 3px;
-  border: 1px solid rgba(139, 92, 246, 0.25);
-  border-radius: 8px;
+  border: none;
   background: transparent;
   cursor: pointer;
 }
 
-.color-control span {
+.qr-features-section .color-control span {
+  color: var(--text-color, #ffffff);
   font-size: 13px;
-  color: #a78bfa;
 }
 
-/* =================================
-   TOGGLE
-================================= */
+/* =====================================
+   TOGGLE AND RANGE
+===================================== */
 
-.toggle-option {
+.qr-features-section .toggle-option {
   display: flex;
   align-items: center;
-  gap: 10px;
-  font-size: 13px;
+  gap: 12px;
+  color: var(--text-color, #ffffff);
+  font-size: 14px;
   cursor: pointer;
 }
 
-.toggle-option input {
+.qr-features-section input[type="checkbox"] {
   width: 18px;
   height: 18px;
   accent-color: #8b5cf6;
 }
 
-/* =================================
-   RANGE INPUT
-================================= */
-
-.setting-group input[type="range"] {
+.qr-features-section input[type="range"] {
   width: 100%;
   accent-color: #8b5cf6;
   cursor: pointer;
 }
 
-/* =================================
-   LOGO PREVIEW
-================================= */
+/* =====================================
+   BRAND LOGOS
+===================================== */
 
-.logo-preview {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  flex-wrap: wrap;
-  margin-top: 10px;
-}
-
-.logo-preview img {
-  width: 65px;
-  height: 65px;
-  padding: 5px;
-  border-radius: 10px;
-  background: #ffffff;
-  object-fit: contain;
-}
-
-.remove-logo {
-  padding: 9px 14px;
-  border: none;
-  border-radius: 8px;
-  background: #dc2626;
-  color: white;
-  font-size: 12px;
-  cursor: pointer;
-}
-
-/* =================================
-   BRAND LOGO GRID
-================================= */
-
-.brand-logo-grid {
+.qr-features-section .brand-logo-grid {
+  width: 100%;
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 12px;
-  margin-top: 12px;
 }
 
-.brand-logo-option {
+.qr-features-section .brand-logo-option {
+  min-width: 0;
+  min-height: 95px;
+  padding: 10px 5px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 9px;
-  padding: 14px 7px;
-  background: var(--logo-card-bg, #ffffff);
-  border: 1px solid var(--logo-border, #dbe2ed);
+  gap: 8px;
+  background: #29243b;
+  border: 1px solid rgba(139, 92, 246, 0.2);
   border-radius: 12px;
   cursor: pointer;
-  transition: 0.2s ease;
+  transition: 0.25s;
 }
 
-.brand-logo-option img {
-  width: 38px;
-  height: 38px;
+.qr-features-section .brand-logo-option:hover,
+.qr-features-section .brand-logo-option.selected {
+  border: 1px solid #8b5cf6;
+  background: rgba(139, 92, 246, 0.15);
+}
+
+.qr-features-section .brand-logo-option img {
+  width: 40px;
+  height: 40px;
   object-fit: contain;
 }
 
-.brand-logo-option span {
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--logo-text, #334155);
+.qr-features-section .brand-logo-option span {
+  color: #ffffff;
+  font-size: 10px;
   text-align: center;
 }
 
-.brand-logo-option:hover {
-  border-color: #6366f1;
-  transform: translateY(-2px);
-}
+/* =====================================
+   LOGO PREVIEW
+===================================== */
 
-.brand-logo-option.selected {
-  border: 2px solid #4f46e5;
-  background: var(--logo-selected-bg, #eef2ff);
-}
-
-/* =================================
-   DOWNLOAD SECTION
-================================= */
-
-.custom-download-section {
-  margin-top: 28px;
-  padding: 25px 20px;
-  border-radius: 15px;
-  background: var(--card-bg, #222235);
-  border: 1px solid rgba(139, 92, 246, 0.2);
-  text-align: center;
-}
-
-.custom-download-section h3 {
-  margin-bottom: 8px;
-  font-size: 20px;
-}
-
-.custom-download-section p {
-  margin-bottom: 20px;
-  color: var(--muted-text, #9999aa);
-  font-size: 13px;
-}
-
-.custom-download-buttons {
+.qr-features-section .logo-preview {
   display: flex;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-top: 15px;
+  padding: 12px;
+  background: #29243b;
+  border-radius: 12px;
+}
+
+.qr-features-section .logo-preview img {
+  width: 55px;
+  height: 55px;
+  object-fit: contain;
+  background: #ffffff;
+  border-radius: 8px;
+  padding: 5px;
+}
+
+.qr-features-section .remove-logo {
+  padding: 9px 14px;
+  border: none;
+  border-radius: 8px;
+  background: #dc2626;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+/* =====================================
+   FILE INPUT
+===================================== */
+
+.qr-features-section input[type="file"] {
+  width: 100%;
+  max-width: 100%;
+  color: var(--text-color, #ffffff);
+  font-size: 12px;
+}
+
+/* =====================================
+   EXPLORE TEMPLATES BUTTON
+===================================== */
+
+.custom-template-btn {
+  width: 100%;
+  min-height: 50px;
+  margin-top: 14px;
+  padding: 12px 18px;
+
+  display: flex;
+  align-items: center;
   justify-content: center;
   gap: 12px;
-}
 
-.custom-download-buttons button {
-  min-width: 150px;
-  padding: 14px 20px;
-  border: none;
-  border-radius: 10px;
-  background: linear-gradient(135deg, #7048e8, #9333ea);
-  color: #ffffff;
+  background: rgba(112, 68, 223, 0.12);
+  border: 1px solid #7044df;
+  border-radius: 11px;
+
+  color: #a78bfa;
   font-size: 14px;
-  font-weight: 650;
-  cursor: pointer;
-  transition: 0.3s;
+  font-weight: 700;
+  text-decoration: none;
+
+  transition: 0.3s ease;
 }
 
-.custom-download-buttons button:hover {
+.custom-template-btn:hover {
+  background: #7044df;
+  color: #ffffff;
   transform: translateY(-2px);
-  box-shadow: 0 7px 18px rgba(139, 92, 246, 0.25);
 }
 
-/* =================================
-   LIGHT MODE
-================================= */
+/* =====================================
+   TABLET RESPONSIVE
+===================================== */
 
-[data-theme="light"] .qr-customization {
-  --card-bg: #ffffff;
-  --text-color: #1e293b;
-  --input-bg: #f8fafc;
-  --setting-bg: #f8fafc;
-  --muted-text: #64748b;
-  --logo-card-bg: #ffffff;
-  --logo-border: #dbe2ed;
-  --logo-text: #334155;
-  --logo-selected-bg: #eef2ff;
-
-  background: #ffffff;
-  color: #1e293b;
-  border-color: #e2e8f0;
-}
-
-[data-theme="light"] .custom-preview-section,
-[data-theme="light"] .custom-download-section {
-  background: #ffffff;
-  border-color: #e2e8f0;
-}
-
-[data-theme="light"] .custom-tabs {
-  background: #f1f5f9;
-}
-
-[data-theme="light"] .setting-group {
-  background: #f8fafc;
-  border-color: #e2e8f0;
-}
-
-[data-theme="light"] .setting-group select {
-  background: #ffffff;
-  color: #1e293b;
-  border-color: #cbd5e1;
-}
-
-[data-theme="light"] .custom-preview-tabs {
-  border-color: #e2e8f0;
-}
-
-[data-theme="light"] .custom-preview-tabs button.active {
-  background: #f5f3ff;
-  color: #7048e8;
-}
-
-[data-theme="light"] .tab-btn {
-  color: #475569;
-}
-
-[data-theme="light"] .tab-btn.active {
-  color: #ffffff;
-}
-
-[data-theme="light"] .theme-btn {
-  border-color: #cbd5e1;
-  color: #334155;
-}
-
-[data-theme="light"] .theme-btn.active {
-  color: #ffffff;
-}
-
-[data-theme="light"] .brand-logo-option {
-  background: #ffffff;
-}
-
-/* =================================
-   RESPONSIVE
-================================= */
-
-@media (max-width: 600px) {
+@media (max-width: 1050px) and (min-width: 769px) {
 
   .qr-customization {
-    padding: 14px 10px 22px;
-    margin: 10px auto;
+    padding: 16px;
+  }
+
+  .qr-editor-layout {
+    grid-template-columns: minmax(270px, 0.85fr) minmax(0, 1.15fr);
+    gap: 16px;
+  }
+
+  .qr-preview-section,
+  .qr-features-section {
+    padding: 16px;
+  }
+
+  .qr-features-section .brand-logo-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+}
+
+
+
+/* =====================================
+   MOBILE RESPONSIVE
+===================================== */
+
+@media (max-width: 768px) {
+
+  .qr-customization {
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    padding: 10px;
+    overflow: visible;
+    display: block;
+  }
+
+  .custom-top-header {
+    margin-bottom: 16px;
   }
 
   .custom-top-header h2 {
-    font-size: 19px;
+    font-size: 20px;
   }
 
-  .custom-preview-tabs button {
-    padding: 14px 6px;
-    font-size: 12px;
+  .qr-editor-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    height: auto;
+    overflow: visible;
+  }
+
+  .qr-preview-section {
+    position: static;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    padding: 15px;
+    overflow: visible;
+  }
+
+  .qr-features-section {
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+    padding: 15px;
+  }
+
+  .preview-heading h2 {
+    font-size: 18px;
   }
 
   .custom-qr-preview {
-    min-height: 250px;
-    padding: 20px 10px;
+    min-height: 270px;
+    padding: 15px;
   }
 
-  .qr-render-target {
-    width: 250px;
-  }
-
-  .qr-render-target canvas,
-  .qr-render-target svg {
+  .custom-qr-white-card {
     max-width: 250px;
+    padding: 10px;
   }
 
-  .custom-header h2 {
-    font-size: 17px;
+  .qr-features-section .custom-header h2 {
+    font-size: 18px;
   }
 
-  .custom-tabs {
+  .qr-features-section .custom-tabs {
     gap: 5px;
   }
 
-  .tab-btn {
-    padding: 12px 5px;
+  .qr-features-section .tab-btn {
     font-size: 12px;
+    min-height: 42px;
+    padding: 7px 3px;
   }
 
-  .theme-options {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .setting-group {
-    padding: 14px;
-  }
-
-  .custom-download-buttons {
-    flex-direction: column;
-  }
-
-  .custom-download-buttons button {
-    width: 100%;
+  .qr-features-section .brand-logo-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
 }
 
-@media (max-width: 550px) {
-  .brand-logo-grid {
+/* =====================================
+   SMALL MOBILE
+===================================== */
+
+@media (max-width: 400px) {
+
+  .qr-customization {
+    padding: 8px;
+  }
+
+  .qr-preview-section,
+  .qr-features-section {
+    padding: 12px;
+  }
+
+  .custom-qr-preview {
+    min-height: 240px;
+  }
+
+  .custom-qr-white-card {
+    max-width: 210px;
+  }
+
+  .custom-download-buttons {
+    grid-template-columns: 1fr;
+  }
+
+  .qr-features-section .custom-tabs {
+    gap: 3px;
+  }
+
+  .qr-features-section .tab-btn {
+    font-size: 11px;
+  }
+
+  .qr-features-section .brand-logo-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+
 }
