@@ -204,68 +204,6 @@ function DashboardHome() {
       </section>
 
       {/* FEATURED TEMPLATES */}
-
-      <section className="dashboard-section">
-
-        <div className="section-heading">
-
-          <div>
-            <h2>Featured Templates</h2>
-            <p>Choose a design for your next QR code.</p>
-          </div>
-
-          <Link to="/templates" className="view-all-link">
-            View All
-            <ArrowRight size={16} />
-          </Link>
-
-        </div>
-
-        <div className="templates-grid">
-
-          {templates.map((item) => {
-
-            const Icon = item.icon;
-
-            return (
-              <Link
-                to="/create"
-                className="template-card"
-                key={item.title}
-              >
-
-                <div className={`template-preview ${item.color}`}>
-
-                  <div className="template-qr">
-                    <QrCode size={75} />
-                  </div>
-
-                  <span className="template-label">
-                    LINK2QR
-                  </span>
-
-                </div>
-
-                <div className="template-info">
-
-                  <div>
-                    <h3>{item.title}</h3>
-                    <p>{item.description}</p>
-                  </div>
-
-                  <Icon size={21} />
-
-                </div>
-
-              </Link>
-            );
-
-          })}
-
-        </div>
-
-      </section>
-
       
 {/* FEATURED TEMPLATES */}
 
