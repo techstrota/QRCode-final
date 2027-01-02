@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import "./Qrcodestyling.css";
 import { Link } from "react-router-dom";
 
@@ -23,6 +23,18 @@ function Qrcodestyling({
   ];
 
   const [activeTab, setActiveTab] = useState("design");
+
+  // BRAND LOGO SCROLL
+  const brandLogoRef = useRef(null);
+
+  useEffect(() => {
+    if (activeTab === "logo") {
+      brandLogoRef.current?.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+    }
+  }, [activeTab]);
 
   // UPDATE SETTINGS
   function updateSetting(name, value) {
@@ -130,9 +142,7 @@ function Qrcodestyling({
       }`}
     >
 
-      {/* =================================
-          HEADER
-      ================================= */}
+      {/* HEADER */}
 
       <div className="custom-top-header">
 
@@ -151,16 +161,12 @@ function Qrcodestyling({
       </div>
 
 
-      {/* =================================
-          MAIN TWO COLUMN LAYOUT
-      ================================= */}
+      {/* MAIN TWO COLUMN LAYOUT */}
 
       <div className="qr-editor-layout">
 
 
-        {/* =================================
-            LEFT SIDE QR PREVIEW
-        ================================= */}
+        {/* LEFT SIDE QR PREVIEW */}
 
         <div className="qr-preview-section">
 
@@ -228,9 +234,7 @@ function Qrcodestyling({
           </p>
 
 
-          {/* =================================
-              DOWNLOAD SECTION
-          ================================= */}
+          {/* DOWNLOAD SECTION */}
 
           <div className="custom-download-section">
 
@@ -258,9 +262,7 @@ function Qrcodestyling({
             </div>
 
 
-            {/* =================================
-                EXPLORE TEMPLATES BUTTON
-            ================================= */}
+            {/* EXPLORE TEMPLATES BUTTON */}
 
             <Link
               to="/templates"
@@ -280,9 +282,7 @@ function Qrcodestyling({
         </div>
 
 
-        {/* =================================
-            RIGHT SIDE CUSTOMIZATION
-        ================================= */}
+        {/* RIGHT SIDE CUSTOMIZATION */}
 
         <div className="qr-features-section">
 
@@ -296,9 +296,7 @@ function Qrcodestyling({
           </div>
 
 
-          {/* =================================
-              CUSTOMIZATION TABS
-          ================================= */}
+          {/* CUSTOMIZATION TABS */}
 
           <div className="custom-tabs">
 
@@ -341,9 +339,7 @@ function Qrcodestyling({
           </div>
 
 
-          {/* =================================
-              DESIGN TAB
-          ================================= */}
+          {/* DESIGN TAB */}
 
           {activeTab === "design" && (
 
@@ -499,9 +495,7 @@ function Qrcodestyling({
           )}
 
 
-          {/* =================================
-              LOGO & STYLE TAB
-          ================================= */}
+          {/* LOGO & STYLE TAB */}
 
           {activeTab === "logo" && (
 
@@ -570,7 +564,7 @@ function Qrcodestyling({
 
               {/* BRAND LOGOS */}
 
-              <div className="setting-group">
+              <div className="setting-group" ref={brandLogoRef}>
 
                 <label>10. Choose Brand Logo</label>
 
@@ -672,9 +666,7 @@ function Qrcodestyling({
           )}
 
 
-          {/* =================================
-              EXPORT TAB
-          ================================= */}
+          {/* EXPORT TAB */}
 
           {activeTab === "export" && (
 
