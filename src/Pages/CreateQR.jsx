@@ -3,6 +3,7 @@ import QRCodeStyling from "qr-code-styling";
 import Qrcodestyling from "./Qrcodestyling.jsx";
 
 import usePageSEO from "../hooks/usePageSEO";
+import { trackEvent } from "../utils/analytics";
 import "../App.css";
 import "./CreateQR.css";
 
@@ -185,6 +186,9 @@ function CreateQR() {
 
       setGeneratedLink(cleanLink);
       setShowCustomize(true);
+      trackEvent("generate_qr", {
+        link_domain: validURL.hostname
+      });
 
     } catch {
 

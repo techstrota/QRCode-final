@@ -1,5 +1,6 @@
 
 import { useState, useEffect, useRef } from "react";
+import { trackEvent } from "../utils/analytics";
 import "./Qrcodestyling.css";
 import { Link } from "react-router-dom";
 
@@ -119,6 +120,11 @@ function Qrcodestyling({
       await qrCode.current.download({
         name: "my-qr-code",
         extension: format
+      });
+
+      trackEvent("download_qr", {
+        format,
+        export_size: settings.exportSize
       });
 
     } catch (error) {

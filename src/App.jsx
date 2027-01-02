@@ -5,6 +5,7 @@ import { Routes, Route } from "react-router-dom";
 import Siderbar from "./Component/Siderbar";
 import Navbar from "./Component/Navbar";
 import ScrollToTop from "./Component/ScrollToTop";
+import AnalyticsTracker from "./Component/AnalyticsTracker";
 import Footer from "./Component/Footer";
 
 import DashboardHome from "./Pages/DashboardHome";
@@ -20,6 +21,7 @@ function App() {
   return (
     <div className={`app-container ${theme}`}>
       <ScrollToTop />
+      <AnalyticsTracker />
 
       <Siderbar
         theme={theme}

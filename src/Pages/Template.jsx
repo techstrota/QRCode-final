@@ -3,30 +3,149 @@ import { toPng } from "html-to-image";
 import { Upload, Download, Check, Palette, QrCode, Type } from "lucide-react";
 
 import usePageSEO from "../hooks/usePageSEO";
+import { trackEvent } from "../utils/analytics";
 import QRFramePreview from "../Component/QRFramePreview";
 import "./Template.css";
 
 const frames = [
-  { id: 9, name: "Scanner Brackets", className: "frame-brackets", layout: "brackets", category: "Modern", defaultLabel: "SCAN ME" },
-  { id: 10, name: "Bottom Ribbon", className: "frame-ribbon-bottom", layout: "ribbon-bottom", category: "Business", defaultLabel: "SCAN ME" },
-  { id: 11, name: "Menu Header", className: "frame-ribbon-top", layout: "ribbon-top", category: "Business", defaultLabel: "SCAN FOR MENU" },
-  { id: 12, name: "Phone Mockup", className: "frame-phone", layout: "phone", category: "Modern", defaultLabel: "OPEN LINK" },
-  { id: 13, name: "Polaroid Card", className: "frame-polaroid", layout: "polaroid", category: "Creative", defaultLabel: "SCAN ME" },
-  { id: 14, name: "Promo Ticket", className: "frame-ticket", layout: "ticket", category: "Creative", defaultLabel: "SCAN & CLAIM" },
-  { id: 15, name: "Dark Neon", className: "frame-neon-dark", layout: "neon-dark", category: "Modern", defaultLabel: "SCAN NOW" },
-  { id: 16, name: "Speech Badge", className: "frame-bubble", layout: "bubble", category: "Creative", defaultLabel: "SCAN HERE" },
-  { id: 1, name: "Sunset Pink", className: "frame-one", layout: "classic", category: "Gradient", defaultLabel: "SCAN ME" },
-  { id: 2, name: "Ocean Fresh", className: "frame-two", layout: "classic", category: "Gradient", defaultLabel: "SCAN ME" },
-  { id: 3, name: "Purple Glow", className: "frame-three", layout: "classic", category: "Gradient", defaultLabel: "SCAN ME" },
-  { id: 4, name: "Nature Green", className: "frame-four", layout: "classic", category: "Gradient", defaultLabel: "SCAN ME" },
-  { id: 5, name: "Golden", className: "frame-five", layout: "classic", category: "Gradient", defaultLabel: "SCAN ME" },
-  { id: 6, name: "Black Premium", className: "frame-six", layout: "classic", category: "Business", defaultLabel: "SCAN ME" },
-  { id: 7, name: "Sky Blue", className: "frame-seven", layout: "classic", category: "Gradient", defaultLabel: "SCAN ME" },
-  { id: 8, name: "Techstrut Border", className: "frame-eight", layout: "classic", category: "Business", defaultLabel: "SCAN ME" }
+  {
+    id: 9,
+    name: "Scanner Brackets",
+    className: "frame-brackets",
+    layout: "brackets",
+    category: "Modern",
+    defaultLabel: "SCAN ME",
+  },
+  {
+    id: 10,
+    name: "Bottom Ribbon",
+    className: "frame-ribbon-bottom",
+    layout: "ribbon-bottom",
+    category: "Business",
+    defaultLabel: "SCAN ME",
+  },
+  {
+    id: 11,
+    name: "Menu Header",
+    className: "frame-ribbon-top",
+    layout: "ribbon-top",
+    category: "Business",
+    defaultLabel: "SCAN FOR MENU",
+  },
+  {
+    id: 12,
+    name: "Phone Mockup",
+    className: "frame-phone",
+    layout: "phone",
+    category: "Modern",
+    defaultLabel: "OPEN LINK",
+  },
+  {
+    id: 13,
+    name: "Polaroid Card",
+    className: "frame-polaroid",
+    layout: "polaroid",
+    category: "Creative",
+    defaultLabel: "SCAN ME",
+  },
+  {
+    id: 14,
+    name: "Promo Ticket",
+    className: "frame-ticket",
+    layout: "ticket",
+    category: "Creative",
+    defaultLabel: "SCAN & CLAIM",
+  },
+  {
+    id: 15,
+    name: "Dark Neon",
+    className: "frame-neon-dark",
+    layout: "neon-dark",
+    category: "Modern",
+    defaultLabel: "SCAN NOW",
+  },
+  {
+    id: 16,
+    name: "Speech Badge",
+    className: "frame-bubble",
+    layout: "bubble",
+    category: "Creative",
+    defaultLabel: "SCAN HERE",
+  },
+  {
+    id: 1,
+    name: "Sunset Pink",
+    className: "frame-one",
+    layout: "classic",
+    category: "Gradient",
+    defaultLabel: "SCAN ME",
+  },
+  {
+    id: 2,
+    name: "Ocean Fresh",
+    className: "frame-two",
+    layout: "classic",
+    category: "Gradient",
+    defaultLabel: "SCAN ME",
+  },
+  {
+    id: 3,
+    name: "Purple Glow",
+    className: "frame-three",
+    layout: "classic",
+    category: "Gradient",
+    defaultLabel: "SCAN ME",
+  },
+  {
+    id: 4,
+    name: "Nature Green",
+    className: "frame-four",
+    layout: "classic",
+    category: "Gradient",
+    defaultLabel: "SCAN ME",
+  },
+  {
+    id: 5,
+    name: "Golden",
+    className: "frame-five",
+    layout: "classic",
+    category: "Gradient",
+    defaultLabel: "SCAN ME",
+  },
+  {
+    id: 6,
+    name: "Black Premium",
+    className: "frame-six",
+    layout: "classic",
+    category: "Business",
+    defaultLabel: "SCAN ME",
+  },
+  {
+    id: 7,
+    name: "Sky Blue",
+    className: "frame-seven",
+    layout: "classic",
+    category: "Gradient",
+    defaultLabel: "SCAN ME",
+  },
+  {
+    id: 8,
+    name: "Amber & Blue Split",
+    className: "frame-eight",
+    layout: "classic",
+    category: "Business",
+    defaultLabel: "SCAN ME",
+  },
 ];
 
 const categories = ["All", "Modern", "Business", "Creative", "Gradient"];
-const labelPresets = ["SCAN ME", "SCAN FOR MENU", "CONNECT WI-FI", "PAY HERE", "FOLLOW US"];
+const labelPresets = [
+  "SCAN ME",
+  "SCAN FOR MENU",
+  "CONNECT WI-FI",
+  "PAY HERE",
+  "FOLLOW US",
+];
 
 function Template() {
   usePageSEO({
@@ -34,7 +153,7 @@ function Template() {
     description:
       "Add stylish frames to your QR code for free. Upload your QR image, choose from 16 modern, business, and creative templates, customize text, and download PNG.",
     keywords:
-      "free link to qr, free qr code templates, qr code frames free, free qr download, scan me qr frame download, custom qr frame png"
+      "free link to qr, free qr code templates, qr code frames free, free qr download, scan me qr frame download, custom qr frame png",
   });
 
   const [qrImage, setQrImage] = useState(null);
@@ -88,13 +207,21 @@ function Template() {
 
     try {
       const dataUrl = await toPng(frameRef.current, {
-        pixelRatio: 3
+        pixelRatio: 3,
+        style: {
+          fontFamily: "Arial, Helvetica, sans-serif",
+        },
       });
 
       const link = document.createElement("a");
       link.download = `QR-${activeFrame.name.replace(/\s+/g, "-")}.png`;
       link.href = dataUrl;
       link.click();
+
+      trackEvent("download_framed_qr", {
+        frame_name: activeFrame.name,
+        frame_category: activeFrame.category,
+      });
     } catch (error) {
       console.error("Download error:", error);
       alert("QR Download failed!");
@@ -107,7 +234,10 @@ function Template() {
       <div className="template-header">
         <div>
           <h1>Free QR Code Templates &amp; Frames</h1>
-          <p>Choose from {frames.length} modern, business, and creative QR frames and download PNG for free</p>
+          <p>
+            Choose from {frames.length} modern, business, and creative QR frames
+            and download PNG for free
+          </p>
         </div>
 
         <div className="template-icon">
@@ -168,7 +298,11 @@ function Template() {
           </div>
         </div>
 
-        <div className="category-filters" role="tablist" aria-label="Template categories">
+        <div
+          className="category-filters"
+          role="tablist"
+          aria-label="Template categories"
+        >
           {categories.map((cat) => (
             <button
               key={cat}
@@ -246,9 +380,7 @@ function Template() {
             </div>
 
             <div>
-              <p className="selected-name">
-                Selected: {activeFrame.name}
-              </p>
+              <p className="selected-name">Selected: {activeFrame.name}</p>
 
               <button
                 className="final-download-btn"

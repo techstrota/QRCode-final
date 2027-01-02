@@ -12,6 +12,8 @@ function setMetaTag(attribute, key, content) {
   element.setAttribute("content", content);
 }
 
+const SITE_ORIGIN = "https://linktoqr.techstrota.com";
+
 /**
  * Updates document title, meta description, keywords, social tags, and canonical URL for the active route.
  */
@@ -33,7 +35,9 @@ function usePageSEO({ title, description, keywords }) {
       setMetaTag("name", "keywords", keywords);
     }
 
-    const canonicalUrl = `${window.location.origin}${window.location.pathname}`;
+    const canonicalUrl = `${SITE_ORIGIN}${window.location.pathname}`;
+    setMetaTag("property", "og:url", canonicalUrl);
+
     let canonical = document.head.querySelector('link[rel="canonical"]');
     if (!canonical) {
       canonical = document.createElement("link");

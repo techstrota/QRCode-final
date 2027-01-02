@@ -1,5 +1,6 @@
 
 import { NavLink } from "react-router-dom";
+import { trackEvent } from "../utils/analytics";
 
 import {
   LayoutDashboard,
@@ -87,6 +88,7 @@ function Siderbar({ theme, sidebarOpen, setSidebarOpen }) {
               rel="noopener noreferrer"
               className="powered-by-link"
               aria-label="Visit Techstrota website"
+              onClick={() => trackEvent("click_techstrota", { location: "sidebar" })}
             >
               <img
                 src="/techstrota-logo.png"

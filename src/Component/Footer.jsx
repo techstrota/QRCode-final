@@ -1,3 +1,4 @@
+import { trackEvent } from "../utils/analytics";
 import "./Footer.css";
 
 const TECHSTROTA_URL = "https://www.techstrota.com";
@@ -13,6 +14,7 @@ function Footer() {
             target="_blank"
             rel="noopener noreferrer"
             className="footer-brand-link"
+            onClick={() => trackEvent("click_techstrota", { location: "footer" })}
           >
             Techstrota
           </a>
